@@ -80,7 +80,8 @@ public class FleaRequestUtil {
         Property redirectUrlProp = getFleaUrl().getRedirectUrlProperty(redirectUrlKey);
         if (ObjectUtils.isNotEmpty(response) && ObjectUtils.isNotEmpty(redirectUrlProp) && StringUtils.isNotEmpty(redirectUrlProp.getValue())) {
             try {
-                String redirectUrl = redirectUrlProp.getValue();
+                // 拼接应用上下文路径，避免部署在非根上下文时跳转丢失前缀
+                String redirectUrl = request.getContextPath() + redirectUrlProp.getValue();
                 if (StringUtils.isNotBlank(urlParam)) {
                     redirectUrl += urlParam;
                 }
